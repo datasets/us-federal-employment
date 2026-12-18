@@ -173,7 +173,7 @@
             "x": "date",
             "y": "y",
             "text": "label",
-            "dy": -10,
+            "dy": 16,
             "textAnchor": "end",
             "fontSize": 11
           },
