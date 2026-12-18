@@ -101,6 +101,9 @@
       "spec": {
         "height": 380,
         "marginLeft": 48,
+        "dateFields": [
+          "date"
+        ],
         "x": {
           "label": null
         },
@@ -118,13 +121,17 @@
             "type": "line",
             "x": "date",
             "y": "federal_except_postal",
-            "stroke": "#8b929d"
+            "stroke": "#8b929d",
+            "sort": "date",
+            "tip": false
           },
           {
             "type": "line",
             "x": "date",
             "y": "federal",
-            "stroke": "#111827"
+            "stroke": "#111827",
+            "sort": "date",
+            "tip": true
           }
         ]
       }
