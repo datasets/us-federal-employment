@@ -1,0 +1,163 @@
+{
+  "name": "us-federal-employment",
+  "title": "US Federal Government Employment, Monthly Since 1939",
+  "description": "The US federal government employed 2.67 million civilians in November 2026, about 340,000 fewer than in January 2025 and the fewest since 1966. Monthly federal civilian jobs since 1939, with and without the Postal Service, from the Bureau of Labor Statistics. Updated monthly.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "federal government employment",
+    "number of federal employees",
+    "federal workforce by month",
+    "federal job cuts 2025",
+    "DOGE federal layoffs",
+    "federal employees since 1939",
+    "Postal Service employment",
+    "BLS federal government jobs",
+    "CES9091000001",
+    "government workforce history"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Works of the US federal government (Bureau of Labor Statistics): public domain in the United States under 17 U.S.C. 105",
+      "path": "https://www.bls.gov/opub/copyright-information.htm"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Bureau of Labor Statistics, Current Employment Statistics (CES), series CES9091000001, CES9091100001 and CES9091912001, via the BLS Public Data API",
+      "path": "https://api.bls.gov/publicAPI/v1/timeseries/data/CES9091000001"
+    },
+    {
+      "title": "US Bureau of Labor Statistics, Current Employment Statistics",
+      "path": "https://www.bls.gov/ces/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 75,
+    "gate": {
+      "resources": {
+        "federal-employment": {
+          "key": "date",
+          "dateField": "date",
+          "minRows": 1050,
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "federal-employment",
+      "path": "data/federal-employment.csv",
+      "title": "Federal government civilian employment by month, seasonally adjusted",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Month (first day of the month). Employment is for the pay period including the 12th."
+          },
+          {
+            "name": "federal",
+            "type": "integer",
+            "description": "Federal government civilian jobs, seasonally adjusted (BLS series CES9091000001; published in thousands)."
+          },
+          {
+            "name": "federal_except_postal",
+            "type": "integer",
+            "description": "Federal civilian jobs excluding the US Postal Service, seasonally adjusted (CES9091100001)."
+          },
+          {
+            "name": "postal_service",
+            "type": "integer",
+            "description": "US Postal Service jobs, seasonally adjusted (CES9091912001)."
+          },
+          {
+            "name": "preliminary",
+            "type": "boolean",
+            "description": "True for the latest two months, which BLS still marks preliminary and will revise."
+          }
+        ],
+        "primaryKey": [
+          "date"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "federal-jobs",
+      "title": "Federal civilian jobs fell by about 340,000 between January 2025 and November 2026",
+      "description": "Federal government civilian employment, millions, seasonally adjusted, 1939 to 2026. The dark line includes the Postal Service, the grey line leaves it out. Spikes in 1940, 1950, 1960 and later census years are temporary census workers.",
+      "resourceName": "federal-employment",
+      "specType": "plot",
+      "spec": {
+        "height": 380,
+        "marginLeft": 48,
+        "x": {
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            0,
+            3600000
+          ],
+          "label": "Federal civilian jobs",
+          "tickFormat": "~s"
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "date",
+            "y": "federal_except_postal",
+            "stroke": "#8b929d"
+          },
+          {
+            "type": "line",
+            "x": "date",
+            "y": "federal",
+            "stroke": "#111827"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "1972-01-01",
+                "v": 3050000,
+                "t": "All federal civilian jobs"
+              },
+              {
+                "date": "1972-01-01",
+                "v": 1750000,
+                "t": "Excluding the Postal Service"
+              },
+              {
+                "date": "2014-01-01",
+                "v": 3350000,
+                "t": "Jan 2025: 3.01m"
+              },
+              {
+                "date": "2019-06-01",
+                "v": 2450000,
+                "t": "Nov 2026: 2.67m"
+              }
+            ],
+            "x": "date",
+            "y": "v",
+            "text": "t",
+            "fontSize": 11,
+            "textAnchor": "middle"
+          }
+        ]
+      }
+    }
+  ]
+}
