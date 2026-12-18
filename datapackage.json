@@ -94,8 +94,8 @@
   "views": [
     {
       "name": "federal-jobs",
-      "title": "Federal civilian jobs fell by about 340,000 between January 2025 and November 2026",
-      "description": "Federal government civilian employment, seasonally adjusted, 1939 to 2026: 3.01 million in January 2025, 2.67 million in November 2026. The dark line includes the Postal Service, the grey line leaves it out. Spikes in 1950, 1960 and later census years are temporary census workers.",
+      "title": "The federal workforce is the smallest since 1966 after shedding 340,000 jobs in 2025-26",
+      "description": "Federal government civilian employment, seasonally adjusted, each month from January 1939 to November 2026. The dark line includes the Postal Service, the grey line leaves it out. Spikes in 1950, 1960 and later census years are temporary census workers.",
       "resourceName": "federal-employment",
       "specType": "plot",
       "spec": {
@@ -118,6 +118,18 @@
         },
         "marks": [
           {
+            "type": "ruleY",
+            "staticData": [
+              {
+                "y": 2670000
+              }
+            ],
+            "y": "y",
+            "stroke": "#8b929d",
+            "strokeDasharray": "4,4",
+            "tip": false
+          },
+          {
             "type": "line",
             "x": "date",
             "y": "federal_except_postal",
@@ -132,6 +144,54 @@
             "stroke": "#111827",
             "sort": "date",
             "tip": true
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "1992-01-01",
+                "y": 2670000,
+                "label": "November 2026: 2.67 million, fewer than in any month since May 1966"
+              }
+            ],
+            "x": "date",
+            "y": "y",
+            "text": "label",
+            "dy": 14,
+            "textAnchor": "middle",
+            "fontSize": 11
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "2026-11-01",
+                "y": 2670000,
+                "label": "Including Postal Service"
+              }
+            ],
+            "x": "date",
+            "y": "y",
+            "text": "label",
+            "dy": -10,
+            "textAnchor": "end",
+            "fontSize": 11
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "2026-11-01",
+                "y": 2073200,
+                "label": "Excluding Postal Service"
+              }
+            ],
+            "x": "date",
+            "y": "y",
+            "text": "label",
+            "dy": 14,
+            "textAnchor": "end",
+            "fontSize": 11
           }
         ]
       }
