@@ -95,7 +95,7 @@
     {
       "name": "federal-jobs",
       "title": "Federal civilian jobs fell by about 340,000 between January 2025 and November 2026",
-      "description": "Federal government civilian employment, millions, seasonally adjusted, 1939 to 2026. The dark line includes the Postal Service, the grey line leaves it out. Spikes in 1950, 1960 and later census years are temporary census workers.",
+      "description": "Federal government civilian employment, seasonally adjusted, 1939 to 2026: 3.01 million in January 2025, 2.67 million in November 2026. The dark line includes the Postal Service, the grey line leaves it out. Spikes in 1950, 1960 and later census years are temporary census workers.",
       "resourceName": "federal-employment",
       "specType": "plot",
       "spec": {
@@ -125,36 +125,6 @@
             "x": "date",
             "y": "federal",
             "stroke": "#111827"
-          },
-          {
-            "type": "text",
-            "staticData": [
-              {
-                "date": "1972-01-01",
-                "v": 3050000,
-                "t": "All federal civilian jobs"
-              },
-              {
-                "date": "1972-01-01",
-                "v": 1750000,
-                "t": "Excluding the Postal Service"
-              },
-              {
-                "date": "2019-01-01",
-                "v": 3300000,
-                "t": "Jan 2025: 3.01m"
-              },
-              {
-                "date": "2021-06-01",
-                "v": 2450000,
-                "t": "Nov 2026: 2.67m"
-              }
-            ],
-            "x": "date",
-            "y": "v",
-            "text": "t",
-            "fontSize": 11,
-            "textAnchor": "middle"
           }
         ]
       }
