@@ -1,7 +1,7 @@
 #!/bin/sh
 # Download the BLS CES federal government employment series into archive/ via
 # the keyless BLS API v1 (10 years per request; www.bls.gov and download.bls.gov
-# refuse scripted requests). Three series per request, so ten requests in all.
+# refuse scripted requests). Three series per request, one request per decade.
 set -e
 cd "$(dirname "$0")/.."
 ua="datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)"
